@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>เมนูทั้งหมด (28 ไส้) | ONIGIRI SHOP</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+    <h1><a href="index.html">🍙 ONIGIRI SHOP</a></h1>
+    <nav>
+        <a href="index.html">หน้าแรก</a>
+        <a href="products.html" class="active">เมนูทั้งหมด (28 ไส้)</a>
+        <a href="contact.html">ติดต่อเรา</a>
+        <button class="nav-cart-btn" onclick="openCart()">🛒 ตะกร้า (<span id="navCartCount">0</span>)</button>
+    </nav>
+</header>
+
+<main class="container">
+    <h2 class="section-title">🍙 เมนูโอนิกิริทั้งหมด 28 ไส้</h2>
+
+    <div class="shop-controls">
+        <input type="text" id="searchInput" class="search-box" placeholder="🔍 ค้นหาชื่อไส้ เช่น แซลมอน, ทูน่า, เผ็ด, เห็ด..." onkeyup="filterMenu()">
+        <div class="filter-buttons">
+            <button class="filter-btn active" onclick="setCategory('all', this)">ทั้งหมด (28)</button>
+            <button class="filter-btn" onclick="setCategory('japan', this)">ต้นตำรับญี่ปุ่น</button>
+            <button class="filter-btn" onclick="setCategory('premium', this)">พรีเมียม</button>
+            <button class="filter-btn" onclick="setCategory('thai', this)">สไตล์ไทย/รสจัด</button>
+            <button class="filter-btn" onclick="setCategory('veg', this)">มังสวิรัติ</button>
+        </div>
+    </div>
+
+    <div class="menu-grid" id="menuGrid">
+        <!-- JavaScript จะสร้างรายการเมนูทั้ง 28 ไส้อัตโนมัติที่นี่ -->
+    </div>
+</main>
+
+<footer>
+    <p>🍙 ONIGIRI SHOP | เปิดบริการทุกวัน 09:00 - 20:00 น.</p>
+    <p>おいしい日本のおにぎり — ปั้นสดใหม่ทุกคำ</p>
+    <p>© 2026 ONIGIRI SHOP — โปรเจกต์ฝึกใช้งาน Git</p>
+</footer>
+
+<script src="cart.js"></script>
+<script>
+const menus = [
+    // ต้นตำรับญี่ปุ่น (10 ไส้)
+    { name: "แซลมอนย่างเกลือ", desc: "เนื้อปลาแซลมอนย่างหอมๆ ปรุงรสเกลือทะเล", price: 45, cat: "japan", img: "images2.png" },
+    { name: "ทูน่ามาโย", desc: "ทูน่าคลุกมายองเนสญี่ปุ่นรสกลมกล่อม", price: 40, cat: "japan", img: "images3.png" },
+    { name: "บ๊วยดองญี่ปุ่น (อุเมะโบชิ)", desc: "เปรี้ยวเค็มสดชื่น สูตรดั้งเดิม", price: 35, cat: "japan", img: "images6.png" },
+    { name: "สาหร่ายคอมบุปรุงรส", desc: "สาหร่ายเคี่ยวซีอิ๊วญี่ปุ่นหวานเค็มกำลังดี", price: 35, cat: "japan", img: "images7.jpg" },
+    { name: "ปลาโอแห้ง (โอคากะ)", desc: "ปลาโอแห้งคลุกโชยุหอมกรุ่น", price: 35, cat: "japan", img: "images8.jpg" },
+    { name: "กุ้งเทมปุระ", desc: "กุ้งทอดกรอบราดซอสเทมปุระสูตรพิเศษ", price: 49, cat: "japan", img: "images9.jpg" },
+    { name: "ไก่เทอริยากิ", desc: "ไก่ย่างซอสเทอริยากิเข้มข้นนุ่มชุ่มฉ่ำ", price: 45, cat: "japan", img: "images/teriyaki.jpg" },
+    { name: "ไข่หวานย่าง (ทามาโกะ)", desc: "ไข่หวานญี่ปุ่นเนื้อนุ่ม หอมน้ำซุปดาชิ", price: 39, cat: "japan", img: "images/tamago.jpg" },
+    { name: "หมูทงคัตสึ", desc: "หมูทอดกรอบราดซอสทงคัตสึกลมกล่อม", price: 49, cat: "japan", img: "images/tonkatsu.jpg" },
+    { name: "ปูอัดไข่กุ้งมาโย", desc: "ปูอัดเน้นๆ คลุกมายองเนสและไข่กุ้งกรุบๆ", price: 42, cat: "japan", img: "images/kanikama.jpg" },
+
+    // พรีเมียม (7 ไส้)
+    { name: "เนื้อวากิวย่างซอส", desc: "เนื้อวากิวนุ่มฉ่ำ ย่างซอสสูตรพิเศษ", price: 69, cat: "premium", img: "images/images4.png" },
+    { name: "ไข่ปลาเมนไทโกะ", desc: "ไข่ปลาปรุงรสเผ็ดนิดๆ เค็มมันกำลังดี", price: 55, cat: "premium", img: "images/images5.png" },
+    { name: "ปลาไหลย่างซีอิ๊ว (อุนางิ)", desc: "ปลาไหลญี่ปุ่นย่างหอมกรุ่น ซอสหวานฉ่ำ", price: 75, cat: "premium", img: "images/unagi.jpg" },
+    { name: "ไข่ปลาแซลมอน (อิคุระ)", desc: "ไข่ปลาแซลมอนเม็ดโต สดเด้งเต็มคำ", price: 79, cat: "premium", img: "images/ikura.jpg" },
+    { name: "แซลมอนสไปซี่มาโย", desc: "แซลมอนสดคลุกซอสเผ็ดมายองเนสญี่ปุ่น", price: 55, cat: "premium", img: "images/salmon-spicy.jpg" },
+    { name: "หอยเชลล์ย่างเนยกระเทียม", desc: "หอยเชลล์ฮอกไกโดหอมเนยกระเทียม", price: 69, cat: "premium", img: "images/hotate.jpg" },
+    { name: "ก้ามปูหิมะมาโย", desc: "เนื้อปูหิมะแท้คลุกซอสมายองเนสครีมมี่", price: 65, cat: "premium", img: "images/snowcrab.jpg" },
+
+    // สไตล์ไทย/รสจัด (6 ไส้)
+    { name: "กะเพราหมูสับไข่แดงเค็ม", desc: "เผ็ดจัดจ้านสไตล์ไทย พร้อมไข่แดงเค็มมันๆ", price: 45, cat: "thai", img: "images/kaprao.jpg" },
+    { name: "หมูย่างน้ำจิ้มแจ่ว", desc: "คอหมูย่างหอมๆ คู่ซอสแจ่วรสแซ่บ", price: 45, cat: "thai", img: "images/jaew.jpg" },
+    { name: "ยำสาหร่ายไข่กุ้งแซ่บ", desc: "ยำสาหร่ายคลุกน้ำยำรสจี๊ดจ๊าด", price: 42, cat: "thai", img: "images/spicy-seaweed.jpg" },
+    { name: "ทูน่าคั่วพริกเกลือ", desc: "ทูน่าผัดพริกกระเทียมหอมเผ็ดกำลังดี", price: 42, cat: "thai", img: "images/tuna-chili.jpg" },
+    { name: "น้ำพริกอ่องหมูสับ", desc: "สไตล์เหนือ กลมกล่อมเปรี้ยวหวานเผ็ดนิดๆ", price: 40, cat: "thai", img: "images/namprikong.jpg" },
+    { name: "ไก่ทอดหาดใหญ่", desc: "ไก่ทอดกรอบหอมเจียว รสเข้มข้นเต็มคำ", price: 45, cat: "thai", img: "images/hatyai.jpg" },
+
+    // มังสวิรัติ (5 ไส้)
+    { name: "เห็ดหอมผัดซีอิ๊ว", desc: "เห็ดหอมเนื้อแน่นผัดซอสโชยุหอมๆ", price: 39, cat: "veg", img: "images/shiitake.jpg" },
+    { name: "เต้าหู้ย่างซอสเทอริยากิ", desc: "เต้าหู้นุ่มย่างหอม เคลือบซอสหวานเค็ม", price: 39, cat: "veg", img: "images/tofu.jpg" },
+    { name: "อะโวคาโดครีมชีส", desc: "อะโวคาโดสดมันๆ เข้ากันกับครีมชีส", price: 49, cat: "veg", img: "images/avocado.jpg" },
+    { name: "ถั่วแระญี่ปุ่นเกลือทะเล", desc: "เอดามาเมะกรุบกรอบ โปรตีนสูง", price: 35, cat: "veg", img: "images/edamame.jpg" },
+    { name: "กิมจิผักกาดขาวเจ", desc: "รสเปรี้ยวเผ็ดสดชื่น สไตล์เกาหลี", price: 39, cat: "veg", img: "images/kimchi.jpg" }
+];
+
+let currentCategory = 'all';
+
+function renderMenus() {
+    const grid = document.getElementById('menuGrid');
+    const keyword = document.getElementById('searchInput').value.toLowerCase();
+    grid.innerHTML = '';
+
+    const filtered = menus.filter(item => {
+        const matchCat = currentCategory === 'all' || item.cat === currentCategory;
+        const matchText = item.name.toLowerCase().includes(keyword) || item.desc.toLowerCase().includes(keyword);
+        return matchCat && matchText;
+    });
+
+    if (filtered.length === 0) {
+        grid.innerHTML = '<p style="grid-column: 1/-1; text-align:center; padding: 30px;">ไม่พบเมนูที่ค้นหา</p>';
+        return;
+    }
+
+    filtered.forEach(item => {
+        const card = document.createElement('div');
+        card.className = 'card';
+        card.innerHTML = `
+            <div>
+                <img src="${item.img}" alt="${item.name}" onerror="this.src='images/images1.webp'">
+                <h3>${item.name}</h3>
+                <p>${item.desc}</p>
+            </div>
+            <div>
+                <p class="price">${item.price} บาท</p>
+                <button class="add-to-cart-btn" onclick="addToCart('${item.name}', ${item.price})">+ ใส่ตะกร้า</button>
+            </div>
+        `;
+        grid.appendChild(card);
+    });
+}
+
+function setCategory(cat, btn) {
+    currentCategory = cat;
+    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    renderMenus();
+}
+
+function filterMenu() {
+    renderMenus();
+}
+
+renderMenus();
+</script>
+</body>
+</html>
