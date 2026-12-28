@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>หน้าแรก | ONIGIRI SHOP ข้าวปั้นญี่ปุ่นโฮมเมด</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+    <h1><a href="index.html">🍙 ONIGIRI SHOP</a></h1>
+    <nav>
+        <a href="index.html" class="active">หน้าแรก</a>
+        <a href="products.html">เมนูทั้งหมด (28 ไส้)</a>
+        <a href="contact.html">ติดต่อเรา</a>
+        <button class="nav-cart-btn" onclick="openCart()">🛒 ตะกร้า (<span id="navCartCount">0</span>)</button>
+    </nav>
+</header>
+
+<main class="container">
+
+    <section class="hero">
+        <h2>おにぎりへようこそ — ยินดีต้อนรับสู่ ONIGIRI SHOP</h2>
+        <p>ข้าวปั้นญี่ปุ่นโฮมเมด ปั้นสดใหม่คำต่อคำ คัดสรรข้าวญี่ปุ่นแท้และวัตถุดิบพรีเมียม</p>
+        <img src="images1.webp" alt="โอนิกิริญี่ปุ่นสดใหม่">
+        <br>
+        <a href="products.html" class="btn">🍙 ดูเมนูทั้งหมด & สั่งซื้อเลย</a>
+    </section>
+
+    <div class="promo-banner">
+        🎉 โปรโมชั่นพิเศษ! สั่งครบ 5 ชิ้นขึ้นไป แถมฟรีซุปมิโซะร้อนๆ 1 ถ้วยทันที!
+    </div>
+
+    <div class="features-grid">
+        <div class="feature-item">
+            <h3>🌾 ข้าวญี่ปุ่นแท้ 100%</h3>
+            <p>หุงสดใหม่ทุกเช้า เม็ดเหนียวนุ่ม หอมกรุ่น ปรุงรสด้วยเกลือทะเลสูตรเฉพาะ</p>
+        </div>
+        <div class="feature-item">
+            <h3>🌿 สาหร่ายกรอบคัดพิเศษ</h3>
+            <p>แยกห่อพลาสติกอย่างดี คงความกรอบหอมของสาหร่ายจนถึงมือคุณ</p>
+        </div>
+        <div class="feature-item">
+            <h3>🍱 ไส้แน่นเต็มคำ 28 รสชาติ</h3>
+            <p>มีให้เลือกทั้งสูตรต้นตำรับญี่ปุ่น รสจัดจ้านสไตล์ไทย และเมนูมังสวิรัติ</p>
+        </div>
+    </div>
+
+    <h2 class="section-title">🔥 เมนูขายดีแนะนำ (สั่งได้เลย!)</h2>
+    <div class="menu-grid">
+        <div class="card">
+            <div>
+                <img src="images2.png" alt="แซลมอนย่างเกลือ">
+                <h3>แซลมอนย่างเกลือ</h3>
+                <p>เนื้อปลาแซลมอนย่างหอมๆ ปรุงรสด้วยเกลือทะเล</p>
+            </div>
+            <div>
+                <p class="price">45 บาท</p>
+                <button class="add-to-cart-btn" onclick="addToCart('แซลมอนย่างเกลือ', 45)">+ ใส่ตะกร้า</button>
+            </div>
+        </div>
+
+        <div class="card">
+            <div>
+                <img src="images3.png" alt="ทูน่ามาโย">
+                <h3>ทูน่ามาโย</h3>
+                <p>ทูน่าคลุกมายองเนสญี่ปุ่นรสกลมกล่อม</p>
+            </div>
+            <div>
+                <p class="price">40 บาท</p>
+                <button class="add-to-cart-btn" onclick="addToCart('ทูน่ามาโย', 40)">+ ใส่ตะกร้า</button>
+            </div>
+        </div>
+
+        <div class="card">
+            <div>
+                <img src="images4.png" alt="เนื้อวากิวย่างซอส">
+                <h3>เนื้อวากิวย่างซอส</h3>
+                <p>เนื้อวากิวนุ่มฉ่ำ ย่างซอสสูตรพิเศษ</p>
+            </div>
+            <div>
+                <p class="price">69 บาท</p>
+                <button class="add-to-cart-btn" onclick="addToCart('เนื้อวากิวย่างซอส', 69)">+ ใส่ตะกร้า</button>
+            </div>
+        </div>
+
+        <div class="card">
+            <div>
+                <img src="images5.png" alt="ไข่ปลาเมนไทโกะ">
+                <h3>ไข่ปลาเมนไทโกะ</h3>
+                <p>ไข่ปลาปรุงรสเผ็ดนิดๆ เค็มมันกำลังดี</p>
+            </div>
+            <div>
+                <p class="price">55 บาท</p>
+                <button class="add-to-cart-btn" onclick="addToCart('ไข่ปลาเมนไทโกะ', 55)">+ ใส่ตะกร้า</button>
+            </div>
+        </div>
+    </div>
+
+    <div style="text-align: center; margin-top: 30px;">
+        <a href="products.html" class="btn">ดูเมนูครบทั้ง 28 ไส้ →</a>
+    </div>
+
+</main>
+
+<footer>
+    <p>🍙 ONIGIRI SHOP | เปิดบริการทุกวัน 09:00 - 20:00 น.</p>
+    <p>おいしい日本のおにぎり — ปั้นสดใหม่ทุกคำ</p>
+    <p>© 2026 ONIGIRI SHOP — โปรเจกต์ฝึกใช้งาน Git</p>
+</footer>
+
+<script src="cart.js"></script>
+</body>
+</html>
